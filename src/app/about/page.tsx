@@ -338,7 +338,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-        <style>{`@media(max-width:767px){.builder-grid{grid-template-columns:1fr!important;gap:40px!important} .builder-btns{justify-content:flex-start!important}}`}</style>
+        <style>{`@media(max-width:767px){.builder-grid{grid-template-columns:1fr!important;gap:40px!important} .builder-btns{display:none!important}}`}</style>
       </section>
     </main>
   );

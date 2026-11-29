@@ -6,12 +6,13 @@ type HoverCtaLinkProps = {
   href: string;
   variant: "fill" | "outline";
   style: React.CSSProperties;
+  className?: string;
   baseBorderColor?: string;
   hoverBorderColor?: string;
   children: React.ReactNode;
 };
 
-export default function HoverCtaLink({ href, variant, style, baseBorderColor, hoverBorderColor, children }: HoverCtaLinkProps) {
+export default function HoverCtaLink({ href, variant, style, className, baseBorderColor, hoverBorderColor, children }: HoverCtaLinkProps) {
   const [hover, setHover] = useState(false);
 
   const computedStyle: React.CSSProperties = { ...style };
@@ -31,20 +32,20 @@ export default function HoverCtaLink({ href, variant, style, baseBorderColor, ho
 
   if (href.startsWith("http")) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" style={computedStyle} {...handlers}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className} style={computedStyle} {...handlers}>
         {children}
       </a>
     );
   }
   if (href.startsWith("mailto:")) {
     return (
-      <a href={href} style={computedStyle} {...handlers}>
+      <a href={href} className={className} style={computedStyle} {...handlers}>
         {children}
       </a>
     );
   }
   return (
-    <Link href={href} style={computedStyle} {...handlers}>
+    <Link href={href} className={className} style={computedStyle} {...handlers}>
       {children}
     </Link>
   );

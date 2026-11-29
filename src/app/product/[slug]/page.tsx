@@ -307,7 +307,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                 Open in your browser. Write your first entry. JourneeX does the rest.
               </p>
             </div>
-            <div style={{ display: "flex", flexDirection: "row", gap: "16px", flexWrap: "wrap", flexShrink: 0 }}>
+            <div className="feature-footer-cta-btns" style={{ display: "flex", flexDirection: "row", gap: "16px", flexWrap: "wrap", flexShrink: 0 }}>
               <HoverCtaLink
                 href="https://app.journeex.neerajraisinghani.com/"
                 variant="fill"
@@ -341,6 +341,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         @media (max-width: 767px) {
           .cap-grid { grid-template-columns: 1fr !important; }
           .step-row { grid-template-columns: 48px 1fr !important; gap: 20px !important; }
+          .feature-footer-cta-btns { display: none !important; }
         }
         .step-row:hover .step-num { color: var(--text) !important; }
       `}</style>

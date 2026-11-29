@@ -4,7 +4,7 @@ const steps = [
   {
     step: "01",
     title: "Write freely",
-    desc: "Open JourneeX and write whatever is on your mind. No prompts, no templates. Just a blank page and your thoughts.",
+    desc: "Open JourneeX and write what's on your mind. No prompts, no templates. Just a blank page and your thoughts.",
   },
   {
     step: "02",
@@ -14,7 +14,7 @@ const steps = [
   {
     step: "03",
     title: "Hear it back",
-    desc: "The AI reads what you wrote and responds with a warm, honest reflection. In prose, like a thoughtful friend.",
+    desc: "The AI reads what you wrote and responds with a warm, honest reflection, like a thoughtful friend.",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function HowItWorks() {
       <style>{`
         @media (max-width: 767px) {
           .hiw-grid { grid-template-columns: 1fr !important; }
-          .hiw-step { border-right: none !important; padding-left: 0 !important; padding-right: 0 !important; border-bottom: 1px solid var(--border); padding-bottom: 32px !important; }
+          .hiw-step { border-right: none !important; padding-left: 0 !important; padding-right: 0 !important; border-bottom: none !important; padding-bottom: 32px !important; }
           .hiw-grid > *:last-child .hiw-step { border-bottom: none !important; padding-bottom: 0 !important; }
         }
       `}</style>

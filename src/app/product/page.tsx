@@ -469,9 +469,10 @@ export default function ProductPage() {
                   }}
                   className="bento-card"
                 >
-                  <h3 className="display" style={{ fontSize: isHero ? "clamp(1.4rem, 2.5vw, 2rem)" : "1.05rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--text)", margin: 0, lineHeight: 1.2 }}>{f.name}</h3>
-                  {isHero && <p style={{ fontSize: "0.9rem", lineHeight: 1.8, color: "var(--text-muted)", margin: 0 }}>{f.description}</p>}
-                  {!isHero && <p style={{ fontSize: "0.82rem", lineHeight: 1.7, color: "var(--text-muted)", margin: 0 }}>{f.tagline}</p>}
+                  <h3 className="display bento-title" style={{ fontSize: isHero ? "clamp(1.4rem, 2.5vw, 2rem)" : "1.05rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--text)", margin: 0, lineHeight: 1.2 }}>{f.name}</h3>
+                  {isHero && <p className="bento-desc-desktop" style={{ fontSize: "0.9rem", lineHeight: 1.8, color: "var(--text-muted)", margin: 0 }}>{f.description}</p>}
+                  {!isHero && <p className="bento-desc-desktop" style={{ fontSize: "0.82rem", lineHeight: 1.7, color: "var(--text-muted)", margin: 0 }}>{f.tagline}</p>}
+                  <p className="bento-desc-mobile" style={{ fontSize: "0.82rem", lineHeight: 1.7, color: "var(--text-muted)", margin: 0, display: "none" }}>{f.mobileSummary}</p>
                   <span style={{ fontSize: "0.8rem", color: "var(--text-dim)", marginTop: "auto" }}>→</span>
                 </Link>
               );
@@ -770,6 +771,7 @@ export default function ProductPage() {
           .feature-row { grid-template-columns: 40px 1fr 24px !important; }
           .feature-row-cat { display: none !important; }
           .feature-row-tagline { display: none !important; }
+          .product-cta-btns { display: none !important; }
         }
         @media (max-width: 991px) {
           .how-grid { grid-template-columns: 1fr !important; }
@@ -785,7 +787,8 @@ export default function ProductPage() {
           .product-cta-btns { justify-content: flex-start !important; }
           .feature-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .stats-strip { flex-wrap: nowrap !important; gap: 0 !important; overflow-x: auto !important; }
-          .stats-strip > div { flex: 1 1 0 !important; padding: 0 16px !important; min-width: 0 !important; }
+          .stats-strip > div { flex: 1 1 0 !important; padding: 0 16px !important; min-width: 0 !important; text-align: center !important; }
+          .stats-strip > div:nth-child(5) { display: none !important; }
           .stats-strip > div .display { font-size: clamp(0.95rem, 4vw, 1.3rem) !important; }
           .stats-strip > div > div:last-child { font-size: 0.6rem !important; letter-spacing: 0.06em !important; }
         }
@@ -796,6 +799,9 @@ export default function ProductPage() {
           .stats-strip > div:first-child { padding-left: 0 !important; }
           .bento-grid { grid-template-columns: 1fr !important; }
           .bento-card { grid-column: span 1 !important; padding: 28px 20px !important; }
+          .bento-desc-desktop { display: none !important; }
+          .bento-desc-mobile { display: block !important; }
+          .bento-title { font-size: 1.05rem !important; }
           .how-grid > div { padding: 32px 20px !important; }
           .persona-grid > div { padding: 28px 20px !important; }
           .positioning-grid > div { padding: 28px 20px !important; }

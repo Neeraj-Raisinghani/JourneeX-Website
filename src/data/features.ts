@@ -4,6 +4,7 @@ export type Feature = {
   name: string;
   tagline: string;
   description: string;
+  mobileSummary: string;
   category: "Core Journal" | "Tracking" | "Organization" | "Other";
   details: {
     heading: string;
@@ -20,9 +21,10 @@ export const features: Feature[] = [
     slug: "daily-entries",
     icon: "J",
     name: "Daily Entries",
-    tagline: "A blank page that wants to be filled.",
+    tagline: "A blank page that quietly waits to be filled in.",
     description:
       "Write freely every day in a distraction-free editor. No formatting requirements, no word limits, no prompts. Just you and the page.",
+    mobileSummary: "Write freely every day in a distraction-free editor.",
     category: "Core Journal",
     accentColor: "#7c6aff",
     stat: {
@@ -50,9 +52,10 @@ export const features: Feature[] = [
     slug: "ai-reflections",
     icon: "R",
     name: "AI Reflections",
-    tagline: "Your journal writes back.",
+    tagline: "Your journal writes back, warmly and honestly.",
     description:
       "When you finish writing, the AI reads your entry and responds. Not bullet points or therapy-speak. A warm, honest reflection under 250 words.",
+    mobileSummary: "The AI reads your entry and replies with a warm note.",
     category: "Core Journal",
     accentColor: "#7c6aff",
     stat: {
@@ -83,6 +86,7 @@ export const features: Feature[] = [
     icon: "T",
     name: "Habit Tracker",
     tagline: "Small daily wins that quietly add up over time.",
+    mobileSummary: "Log daily habits and watch consistency build over time.",
     description:
       "Log your daily habits inside your journal. Track exercise, reading, sleep, and more. Watch consistency build over time.",
     category: "Tracking",
@@ -113,6 +117,7 @@ export const features: Feature[] = [
     icon: "M",
     name: "Mood & Day Tracker",
     tagline: "Rate your day in seconds. See what it adds up to.",
+    mobileSummary: "Rate your mood and day, then watch patterns emerge.",
     description:
       "Rate your day and log your mood with each entry. Over time, patterns emerge between how you feel and how you write.",
     category: "Tracking",
@@ -143,6 +148,7 @@ export const features: Feature[] = [
     icon: "C",
     name: "Streak Counter",
     tagline: "Show up every single day. Watch it quietly compound.",
+    mobileSummary: "Your streak shows up front, honest and motivating.",
     description:
       "Your writing streak is front and centre every time you open the app. Miss a day and it resets. Honest and surprisingly motivating.",
     category: "Tracking",
@@ -173,6 +179,7 @@ export const features: Feature[] = [
     icon: "W",
     name: "Weekly Summary",
     tagline: "Seven busy days, distilled into one gentle reflection.",
+    mobileSummary: "Sunday delivers one gentle reflection on your week.",
     description:
       "Every Sunday, your week's entries are distilled into a single reflection. The shape of the week, not just a list of what you did.",
     category: "Tracking",
@@ -204,6 +211,7 @@ export const features: Feature[] = [
     icon: "B",
     name: "Reminders",
     tagline: "A quiet nudge right before your day gets away.",
+    mobileSummary: "A quiet daily nudge, right before your day gets away.",
     description:
       "Set a daily nudge to write at the time you choose. No nagging, no dark patterns. Just a quiet prompt before the day gets away.",
     category: "Tracking",
@@ -234,6 +242,7 @@ export const features: Feature[] = [
     icon: "I",
     name: "Insights Dashboard",
     tagline: "Patterns in your days you never noticed before.",
+    mobileSummary: "Mood, habits, and writing, all in one visual view.",
     description:
       "A visual overview of your writing life. Mood trends, habit consistency, and writing frequency all pulled together in one place.",
     category: "Tracking",
@@ -266,6 +275,7 @@ export const features: Feature[] = [
     icon: "G",
     name: "Tags & Categories",
     tagline: "Your journal entries, organised exactly your way.",
+    mobileSummary: "Tag your entries and organise your journal your way.",
     description:
       "Add tags to any entry to group related thoughts. Work, travel, family, ideas. Your taxonomy, completely your own rules.",
     category: "Organization",
@@ -296,6 +306,7 @@ export const features: Feature[] = [
     icon: "N",
     name: "Writing Stats",
     tagline: "Every single word you've ever written, counted.",
+    mobileSummary: "Word counts and trends, a quiet record of your writing.",
     description:
       "Word counts, entry frequency, average length. A quiet record of your writing life that builds up over time without any effort.",
     category: "Organization",

@@ -74,7 +74,7 @@ export default function NotFound() {
             The page you were looking for has moved, been deleted, or never existed. Let&apos;s get you back.
           </p>
 
-          <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+          <div className="notfound-cta-btns" style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
             <HoverCtaLink
               href="/"
               variant="fill"
@@ -120,6 +120,11 @@ export default function NotFound() {
         </div>
       </section>
 
+      <style>{`
+        @media (max-width: 767px) {
+          .notfound-cta-btns { display: none !important; }
+        }
+      `}</style>
     </main>
   );
 }

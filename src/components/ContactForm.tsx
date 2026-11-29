@@ -380,6 +380,7 @@ export default function ContactForm() {
                   <input
                     type="text"
                     name="name"
+                    autoComplete="name"
                     placeholder="Your name"
                     style={{ ...boxField, borderColor: errors.name ? "#c0392b" : "#ccc9c0" }}
                     onChange={() => errors.name && setErrors((p) => ({ ...p, name: "" }))}
@@ -401,6 +402,7 @@ export default function ContactForm() {
                       countrySelectComponent={CountrySelect}
                       placeholder="98765 43210"
                       className="phone-input-inner"
+                      autoComplete="tel"
                     />
                   </div>
                 </div>
@@ -409,8 +411,9 @@ export default function ContactForm() {
                 <div>
                   <label style={fieldLabel}>Email <span style={{ color: "#888480" }}>*</span></label>
                   <input
-                    type="text"
+                    type="email"
                     name="email"
+                    autoComplete="email"
                     placeholder="you@example.com"
                     style={{ ...boxField, borderColor: errors.email ? "#c0392b" : "#ccc9c0" }}
                     onChange={() => errors.email && setErrors((p) => ({ ...p, email: "" }))}

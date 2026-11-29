@@ -17,22 +17,11 @@ export default function Hero() {
     const side    = sideRef.current;
     if (!section || !sub || !side) return;
 
-    // On mobile, skip the scroll animation — show content immediately
-    if (window.innerWidth <= 767) {
-      section.style.transform = "none";
-      sub.style.opacity   = "1";
-      sub.style.transform = "none";
-      side.style.opacity  = "0";
-      return;
-    }
-
-    const vh = window.innerHeight;
-
-    sub.style.opacity   = "0";
-    sub.style.transform = "translateY(40px)";
-    side.style.opacity  = "0";
+    let rafId = 0;
+    let scrollAttached = false;
 
     const update = () => {
+      const vh = window.innerHeight;
       const scrollY = window.scrollY;
 
       // Phase 1 (0 → 1×vh): whole section unwinds
@@ -50,16 +39,37 @@ export default function Hero() {
       sub.style.transform = `translateY(${mapRange(t2, 0, 0.6, 40, 0)}px)`;
     };
 
-    let rafId = 0;
     const onScroll = () => {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(update);
     };
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const applyMode = () => {
+      if (window.innerWidth <= 767) {
+        // Mobile: skip the scroll animation — show content immediately
+        if (scrollAttached) {
+          window.removeEventListener("scroll", onScroll);
+          scrollAttached = false;
+        }
+        cancelAnimationFrame(rafId);
+        section.style.transform = "none";
+        sub.style.opacity   = "1";
+        sub.style.transform = "none";
+        side.style.opacity  = "0";
+      } else {
+        if (!scrollAttached) {
+          window.addEventListener("scroll", onScroll, { passive: true });
+          scrollAttached = true;
+        }
+        update();
+      }
+    };
+
+    applyMode();
+    window.addEventListener("resize", applyMode);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", applyMode);
+      if (scrollAttached) window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(rafId);
     };
   }, []);
@@ -335,14 +345,14 @@ export default function Hero() {
               gap: 0 !important;
               margin-top: 32px !important;
               padding-top: 24px !important;
-              border-top: 1px solid var(--border-dark) !important;
+              border-top: none !important;
             }
             .hero-stats > div {
               flex: 1 !important;
-              text-align: left !important;
+              text-align: center !important;
             }
             .hero-stats > div + div {
-              border-left: 1px solid var(--border-dark) !important;
+              border-left: none !important;
               padding-left: 14px !important;
             }
             .hero-stats > div .display {

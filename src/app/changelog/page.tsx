@@ -283,6 +283,7 @@ export default function ChangelogPage() {
           <HoverCtaLink
             href="https://app.journeex.neerajraisinghani.com/"
             variant="fill"
+            className="changelog-cta-btn"
             style={{ display: "inline-block", padding: "16px 48px", fontWeight: 700, fontSize: "0.8rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "#000", background: "#fff", textDecoration: "none", flexShrink: 0, transition: "opacity 0.2s" }}
           >
             Open JourneeX
@@ -297,6 +298,7 @@ export default function ChangelogPage() {
           .cl-meta > span { margin-bottom: 0 !important; }
           .cl-meta > div:first-of-type { margin-bottom: 0 !important; }
           .cl-banner { width: 100% !important; margin-bottom: 28px !important; }
+          .changelog-cta-btn { display: none !important; }
         }
       `}</style>
     </main>

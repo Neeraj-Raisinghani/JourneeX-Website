@@ -155,7 +155,7 @@ export default function FAQPage() {
                 Just ask.
               </span>
             </h2>
-            <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", justifyContent: "flex-end" }}>
+            <div className="faq-cta-btns" style={{ display: "flex", gap: "14px", flexWrap: "wrap", justifyContent: "flex-end" }}>
               <HoverCtaLink
                 href="mailto:journeex@neerajraisinghani.com"
                 variant="fill"
@@ -204,6 +204,7 @@ export default function FAQPage() {
       <style>{`
         @media (max-width: 767px) {
           .faq-cta-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+          .faq-cta-btns { display: none !important; }
         }
         .faq-email-btn:hover { opacity: 0.75; }
       `}</style>

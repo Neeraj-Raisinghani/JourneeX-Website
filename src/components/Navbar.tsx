@@ -177,19 +177,6 @@ export default function Navbar() {
       {/* Mobile overlay */}
       <nav className={`pub-nav${navOpen ? " open" : ""}`} aria-hidden={!navOpen}>
         <div className="container" style={{ display: "flex", flexDirection: "column", height: "100%", paddingTop: "28px", paddingBottom: "40px" }}>
-          <div className="pub-nav-toggle">
-            <button
-              className="pub-hamburger pub-nav-toggle-icon"
-              onClick={() => setNavOpen(false)}
-              aria-label="Close menu"
-            >
-              <span className="pub-line" style={{ transform: "rotate(45deg) translate(0px, 7px)" }} />
-              <span className="pub-line" style={{ opacity: 0 }} />
-              <span className="pub-line" style={{ transform: "rotate(-45deg) translate(0px, -7px)" }} />
-            </button>
-            <div className="pub-nav-toggle-text">Menu</div>
-          </div>
-
           <div className="pub-nav-links">
             {navLinks.map((l) => (
               <Link
@@ -203,32 +190,42 @@ export default function Navbar() {
             ))}
           </div>
 
+          <a
+            href="https://app.journeex.neerajraisinghani.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pub-nav-cta"
+            style={{
+              marginLeft: "auto",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
+              padding: "12px 28px",
+              fontWeight: 700,
+              fontSize: "0.875rem",
+              letterSpacing: "0.04em",
+              color: "#000",
+              background: "#fff",
+              border: "2px solid #fff",
+              textDecoration: "none",
+              transition: "opacity 0.2s",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
+            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+          >
+            Try it live
+            <span className="pub-nav-cta-arrow" aria-hidden>→</span>
+          </a>
+
           <div className="pub-nav-misc">
-            <a href="https://www.linkedin.com/in/neeraj-raisinghani/" target="_blank" rel="noopener noreferrer" className="pub-text-link">LinkedIn</a>
-            <a href="https://neerajraisinghani.com" target="_blank" rel="noopener noreferrer" className="pub-text-link">Portfolio</a>
-            <a href="mailto:journeex@neerajraisinghani.com" className="pub-text-link">Email</a>
-            <a
-              href="https://app.journeex.neerajraisinghani.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                marginLeft: "auto",
-                display: "inline-block",
-                padding: "12px 28px",
-                fontWeight: 700,
-                fontSize: "0.875rem",
-                letterSpacing: "0.04em",
-                color: "#000",
-                background: "#fff",
-                border: "2px solid #fff",
-                textDecoration: "none",
-                transition: "opacity 0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-            >
-              Try it live
-            </a>
+            <div className="pub-nav-social">
+              <a href="https://www.linkedin.com/in/neeraj-raisinghani/" target="_blank" rel="noopener noreferrer" className="pub-text-link">LinkedIn</a>
+              <span className="pub-nav-dot" aria-hidden>·</span>
+              <a href="https://neerajraisinghani.com" target="_blank" rel="noopener noreferrer" className="pub-text-link">Portfolio</a>
+              <span className="pub-nav-dot" aria-hidden>·</span>
+              <a href="mailto:journeex@neerajraisinghani.com" className="pub-text-link">Email</a>
+            </div>
           </div>
         </div>
       </nav>
